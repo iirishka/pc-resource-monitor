@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PC Resource Monitor</title>
+    </head>
+    <body>
+        <main class="dashboard">
+            <header class="page-header">
+                <div>
+                    <h1>PC Resource Monitor</h1>
+                </div>
+
+                <div id="connection-status" class="connection-status">
+                    connecting
+                </div>
+            </header>
+
+            <section class="general-grid">
+                <article class="info-card">
+                    <span class="info-label">Текущее время</span>
+                    <strong id="general-time" class="info-value">—</strong>
+                </article>
+
+                <article class="info-card">
+                    <span class="info-label">Время работы системы</span>
+                    <strong id="general-uptime" class="info-value">—</strong>
+                </article>
+
+                <article class="info-card">
+                    <span class="info-label">Количество пользователей</span>
+                    <strong id="general-users" class="info-value">—</strong>
+                </article>
+
+                <article class="info-card load-card">
+                    <span class="info-label">Средняя нагрузка</span>
+
+                    <div class="load-grid">
+                        <div>
+                            <strong id="load-average-1m">—</strong>
+                            <span>за 1 мин</span>
+                        </div>
+                        <div>
+                            <strong id="load-average-5m">—</strong>
+                            <span>за 5 мин</span>
+                        </div>
+                        <div>
+                            <strong id="load-average-15m">—</strong>
+                            <span>за 15 мин</span>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="resource-grid">
+                <article class="resource-card tasks-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Статистика процессов</h2>
+                            <p>Состояние процессов в системе</p>
+                        </div>
+
+                        <div id="tasks-total" class="big-number">—</div>
+                    </div>
+
+                    <div class="metric-list">
+                        <div class="metric-row">
+                            <span>Выполняются</span>
+                            <strong id="tasks-running">—</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Ожидают</span>
+                            <strong id="tasks-sleeping">—</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Остановлены</span>
+                            <strong id="tasks-stopped">—</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Зомби</span>
+                            <strong id="tasks-zombie">—</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="resource-card cpu-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Процессор</h2>
+                            <p>Распределение процессорного времени с момента последнего обновления экрана</p>
+                        </div>
+
+                        <div id="cpu-used" class="big-number">—</div>
+                    </div>
+
+                    <div class="progress">
+                        <div id="cpu-used-bar" class="progress-fill"></div>
+                    </div>
+
+                    <div class="metric-grid">
+                        <div>
+                            <span>User</span>
+                            <strong id="cpu-user">—</strong>
+                        </div>
+                        <div>
+                            <span>System</span>
+                            <strong id="cpu-system">—</strong>
+                        </div>
+                        <div>
+                            <span>Nice</span>
+                            <strong id="cpu-nice">—</strong>
+                        </div>
+                        <div>
+                            <span>Idle</span>
+                            <strong id="cpu-idle">—</strong>
+                        </div>
+                        <div>
+                            <span>I/O wait</span>
+                            <strong id="cpu-iowait">—</strong>
+                        </div>
+                        <div>
+                            <span>IRQ</span>
+                            <strong id="cpu-irq">—</strong>
+                        </div>
+                        <div>
+                            <span>Soft IRQ</span>
+                            <strong id="cpu-softirq">—</strong>
+                        </div>
+                        <div>
+                            <span>Steal</span>
+                            <strong id="cpu-steal">—</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="resource-card memory-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Оперативная память</h2>
+                            <p>Использование RAM</p>
+                        </div>
+
+                        <div id="memory-used-percent" class="big-number">—</div>
+                    </div>
+
+                    <div class="progress">
+                        <div id="memory-used-bar" class="progress-fill"></div>
+                    </div>
+
+                    <div class="metric-list">
+                        <div class="metric-row">
+                            <span>Всего</span>
+                            <strong id="memory-total">—</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Используется</span>
+                            <strong id="memory-used">—</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Свободно</span>
+                            <strong id="memory-free">—</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Буферы / кэш</span>
+                            <strong id="memory-buff-cache">—</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="resource-card swap-card">
+                    <div class="card-header">
+                        <div>
+                            <h2>Подкачка</h2>
+                            <p>Использование swap-раздела</p>
+                        </div>
+
+                        <div id="swap-used-percent" class="big-number">—</div>
+                    </div>
+
+                    <div class="progress">
+                        <div id="swap-used-bar" class="progress-fill"></div>
+                    </div>
+
+                    <div class="metric-list">
+                        <div class="metric-row">
+                            <span>Всего</span>
+                            <strong id="swap-total">—</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Используется</span>
+                            <strong id="swap-used">—</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Свободно</span>
+                            <strong id="swap-free">—</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="available-memory-card">
+                    <div>
+                        <span>Доступная память</span>
+                        <p>Свободная память и часть кэша, которую Linux может освободить для новых процессов</p>
+                    </div>
+
+                    <strong id="memory-available" class="big-number">—</strong>
+                </article>
+            </section>
+
+            <section class="table-card">
+                <div class="table-header">
+                    <div>
+                        <h2>Процессы</h2>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="process-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <span class="column-help" title="Идентификатор процесса в системе">
+                                        PID
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Пользователь, от имени которого запущен процесс">
+                                        USER
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Приоритет процесса в планировщике Linux">
+                                        PR
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Nice-значение процесса">
+                                        NI
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Общий объём виртуальной памяти процесса">
+                                        VIRT
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Объём физической оперативной памяти, занятой процессом">
+                                        RES
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Объём памяти процесса, которая может быть разделена с другими процессами">
+                                        SHR
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Текущее состояние процесса">
+                                        STATE
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Доля процессорного времени, использованная процессом">
+                                        %CPU
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Доля оперативной памяти, занятая процессом">
+                                        %MEM
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Суммарное процессорное время, использованное процессом">
+                                        TIME+
+                                    </span>
+                                </th>
+                                <th>
+                                    <span class="column-help" title="Имя команды или процесса">
+                                        COMMAND
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="process-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>
